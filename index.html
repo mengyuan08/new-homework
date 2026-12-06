@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅途碎片 · 旅行摄影作品集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --bg:#eaf3f9;
+    --bg-soft:#d8e8f2;
+    --ink:#2f3d4a;
+    --ink-soft:#5d7080;
+    --accent:#3d7ea6;
+    --line:#c3d6e2;
+    --card:#fbfdff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  h1,h2,h3,.serif{font-family:"Noto Serif SC",serif;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+
+  /* ===== 导航栏 ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(234,243,249,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;padding:18px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{font-family:"Noto Serif SC",serif;font-size:1.25rem;font-weight:700;letter-spacing:.15em;}
+  .brand span{color:var(--accent);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{
+    font-size:.95rem;color:var(--ink-soft);letter-spacing:.08em;
+    padding-bottom:4px;border-bottom:1px solid transparent;transition:.25s;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--ink);border-bottom-color:var(--accent);}
+  .menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink);}
+
+  /* ===== 视图切换 ===== */
+  .view{display:none;animation:fade .4s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 24px;}
+  section{padding:70px 0;}
+
+  /* ===== 首页 Hero ===== */
+  .hero{
+    min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:60px 24px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-24px;z-index:0;
+    background:url("assets/hero-lake.jpg") center/cover no-repeat;
+    filter:blur(4px);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(160deg,rgba(234,243,249,.38) 0%,rgba(216,232,242,.28) 100%);
+  }
+  .hero > *{position:relative;z-index:1;}
+  .hero .eyebrow{letter-spacing:.35em;font-size:.85rem;color:var(--accent);margin-bottom:22px;}
+  .hero h1{font-size:clamp(1.5rem,3.6vw,2.4rem);font-weight:600;letter-spacing:.08em;line-height:1.9;margin-bottom:18px;}
+  .hero p{max-width:520px;color:var(--accent);font-size:1rem;letter-spacing:.1em;}
+  .hero .scroll-hint{margin-top:48px;font-size:.9rem;color:var(--ink-soft);letter-spacing:.1em;}
+  .hero .scroll-hint::after{content:"↓";display:block;margin-top:8px;font-size:1.1rem;color:var(--accent);}
+
+  .section-title{font-size:1.7rem;font-weight:600;letter-spacing:.08em;margin-bottom:10px;}
+  .section-sub{color:var(--ink-soft);margin-bottom:36px;}
+  .section-hint{color:var(--ink-soft);margin-bottom:36px;font-size:.85rem;opacity:.55;letter-spacing:.08em;}
+
+  /* ===== 图片占位（渐变 + 山形 SVG） ===== */
+  .ph{
+    position:relative;overflow:hidden;border-radius:10px;
+    display:flex;align-items:flex-end;
+  }
+  .ph .caption{
+    position:absolute;left:0;right:0;bottom:0;padding:14px 16px;
+    background:linear-gradient(transparent,rgba(40,35,28,.72));color:#fff;
+    font-size:.9rem;letter-spacing:.05em;opacity:0;transform:translateY(8px);transition:.3s;
+  }
+  .ph:hover .caption{opacity:1;transform:none;}
+  .ph .tag{font-size:.75rem;letter-spacing:.15em;opacity:.85;}
+  .ph-wrap{position:relative;width:62%;}
+  .gallery-grid .ph-wrap:nth-child(odd){justify-self:start;}
+  .gallery-grid .ph-wrap:nth-child(even){justify-self:end;}
+  .ph-wrap .ph{width:100%;height:250px;}
+  .hover-note{
+    position:absolute;top:50%;transform:translateY(-50%);width:34%;
+    padding:10px 12px;border-radius:10px;color:#fff;font-size:.9rem;line-height:1.6;letter-spacing:.04em;
+    background:rgba(10,22,45,.22);
+    text-shadow:0 0 8px rgba(255,255,255,.95),0 0 18px rgba(180,220,255,.7);
+    opacity:0;transition:.3s;pointer-events:none;
+  }
+  .ph-wrap:nth-child(odd) .hover-note{left:100%;padding-left:18px;text-align:left;}
+  .ph-wrap:nth-child(even) .hover-note{right:100%;padding-right:18px;text-align:right;}
+  .ph-wrap:hover .hover-note{opacity:1;}
+  .ph-mountain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Cpath d='M0 180 L90 90 L160 150 L240 60 L330 140 L400 100 L400 240 L0 240 Z' fill='rgba(255,255,255,.18)'/%3E%3C/svg%3E");background-size:cover;background-position:bottom;}
+  .ph-sea{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Cpath d='M0 150 Q100 130 200 150 T400 150 L400 240 L0 240 Z' fill='rgba(255,255,255,.18)'/%3E%3C/svg%3E");background-size:cover;background-position:bottom;}
+  .ph-city{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect x='40' y='90' width='40' height='150' fill='rgba(255,255,255,.15)'/%3E%3Crect x='110' y='60' width='50' height='180' fill='rgba(255,255,255,.12)'/%3E%3Crect x='190' y='100' width='36' height='140' fill='rgba(255,255,255,.15)'/%3E%3Crect x='260' y='70' width='46' height='170' fill='rgba(255,255,255,.12)'/%3E%3C/svg%3E");background-size:cover;background-position:bottom;}
+  .g-sunset{background:linear-gradient(160deg,#8fb8d4,#5d8aa8);}
+  .g-sea{background:linear-gradient(160deg,#a9cfe0,#6fa5bd);}
+  .g-mountain{background:linear-gradient(160deg,#a8c0d0,#7493a6);}
+  .g-snow{background:linear-gradient(160deg,#d4e2ec,#a3bccd);}
+  .g-city{background:linear-gradient(160deg,#b8cddb,#82a2b5);}
+  .g-forest{background:linear-gradient(160deg,#9fc4c0,#6b9692);}
+  .g-shangrila{background:linear-gradient(160deg,#bcd4e6,#7fa8c2);}
+  .ph-photo-1{background:url("assets/qhd-lighthouse.jpg") center/cover no-repeat;}
+  .ph-photo-2{background:url("assets/nanwan.jpg") center/cover no-repeat;}
+  .ph-photo-3{background:url("assets/xizang.jpg") center/cover no-repeat;}
+  .ph-photo-4{background:url("assets/shangrila.jpg") center/cover no-repeat;}
+
+  /* 首页分类入口卡片 */
+  .cat-entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px;}
+  .cat-entry{position:relative;height:200px;border-radius:12px;overflow:hidden;display:block;
+    transition:transform .3s, box-shadow .3s;}
+  .cat-entry:hover{transform:scale(1.02);box-shadow:0 0 22px rgba(255,255,255,.35);}
+  .cat-entry .ce-mask{position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(20,35,55,.78));}
+  .cat-entry .ce-title{position:absolute;left:16px;bottom:14px;color:#fff;font-family:"Noto Serif SC",serif;font-size:1.15rem;letter-spacing:.1em;}
+  .cat-entry .ce-sub{position:absolute;left:16px;bottom:0;color:rgba(255,255,255,.75);font-size:.78rem;letter-spacing:.08em;}
+  .ce-mountain{background:url("assets/gallery-mtn-1.webp") center/cover no-repeat;}
+  .ce-sea{background:url("assets/gallery-sea-1.webp") center/cover no-repeat;}
+  .ce-city{background:url("assets/gallery-city-1.webp") center/cover no-repeat;}
+  .ce-forest{background:url("assets/gallery-forest-1.webp") center/cover no-repeat;}
+  .ce-gallery{background:url("assets/hero-lake.jpg") center/cover no-repeat;}
+  .ce-stories{background:url("assets/wh-1.webp") center/cover no-repeat;}
+  .ce-about{background:url("assets/shangrila.jpg") center/cover no-repeat;}
+  .ce-contact{background:url("assets/fx-seagull.jpg") center/cover no-repeat;}
+  .ce-wish{background:url("assets/fx-snow.jpg") center/cover no-repeat;}
+  .ce-utopia{background:url("assets/nanwan.jpg") center/cover no-repeat;}
+
+  /* 愿望清单 / 乌托邦 卡片 */
+  .wish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
+  .wish-item{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:14px;padding:24px;}
+  .wish-item h4{font-family:"Noto Serif SC",serif;font-size:1.05rem;margin-bottom:8px;color:var(--ink);}
+  .wish-item p{font-size:.9rem;line-height:1.8;color:var(--ink-soft);}
+  .utopia-quote{max-width:720px;margin:0 auto;text-align:center;}
+  .utopia-quote p{line-height:2;color:var(--ink-soft);margin-bottom:18px;}
+  .utopia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;}
+  .utopia-card{height:180px;border-radius:12px;overflow:hidden;position:relative;}
+  .utopia-card .ce-mask{position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(20,35,55,.78));}
+  .utopia-card .ce-title{position:absolute;left:16px;bottom:14px;color:#fff;font-family:"Noto Serif SC",serif;font-size:1.05rem;letter-spacing:.08em;}
+  .ut-1{background:url("assets/hero-lake.jpg") center/cover no-repeat;}
+  .ut-2{background:url("assets/fx-mist.jpg") center/cover no-repeat;}
+  .ut-3{background:url("assets/gallery-mtn-1.webp") center/cover no-repeat;}
+  .back-link{display:inline-block;margin-bottom:22px;color:#b7cbe2;letter-spacing:.08em;font-size:.9rem;}
+  .back-link:hover{color:#fff;}
+  .back-link.home{color:var(--accent);}
+  .back-link.home:hover{color:var(--ink);}
+  .ph-mtn-1{background:url("assets/gallery-mtn-1.webp") center/cover no-repeat;}
+  .ph-mtn-2{background:url("assets/gallery-mtn-2.webp") center/cover no-repeat;}
+  .ph-sea-1{background:url("assets/gallery-sea-1.webp") center/cover no-repeat;}
+  .ph-sea-2{background:url("assets/gallery-sea-2.webp") center/cover no-repeat;}
+  .ph-city-1{background:url("assets/gallery-city-1.webp") center/cover no-repeat;}
+  .ph-city-2{background:url("assets/gallery-city-2.webp") center/cover no-repeat;}
+  .ph-city-3{background:url("assets/gallery-city-3.webp") center/cover no-repeat;}
+  .ph-forest-1{background:url("assets/gallery-forest-1.webp") center/cover no-repeat;}
+  .ph-forest-2{background:url("assets/gallery-forest-2.webp") center/cover no-repeat;}
+  .ph-forest-3{background:url("assets/gallery-forest-3.webp") center/cover no-repeat;}
+
+  /* 首页精选网格 */
+  .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .feature-grid .ph{height:220px;}
+
+  /* 首页感悟 */
+  .quote{
+    max-width:680px;margin:0 auto;text-align:center;
+    font-family:"Noto Serif SC",serif;font-size:1.25rem;line-height:2;
+    color:var(--ink);
+  }
+  .quote small{display:block;margin-top:18px;font-family:"Noto Sans SC",sans-serif;font-size:.85rem;color:var(--accent);letter-spacing:.2em;}
+  .home-tip{text-align:center;color:var(--ink-soft);font-size:.82rem;letter-spacing:.22em;opacity:.6;margin-top:26px;}
+
+  /* ===== 画廊 ===== */
+  .filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;}
+  .filter-bar button{
+    border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    padding:8px 18px;border-radius:30px;font-size:.9rem;cursor:pointer;transition:.25s;
+  }
+  .filter-bar button.active,.filter-bar button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+  .gallery-path{position:relative;}
+  .gallery-path .gallery-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  .gallery-path .gallery-svg .galaxy-halo{fill:none;stroke:#bcd8ef;stroke-width:30;opacity:.26;filter:blur(7px);}
+  .gallery-path .gallery-svg .galaxy-core{fill:none;stroke:#e8f2ff;stroke-width:1.1;opacity:.8;}
+  .galaxy-stars{position:absolute;inset:0;z-index:0;pointer-events:none;}
+  .nebula{position:absolute;border-radius:50%;filter:blur(20px);pointer-events:none;
+    background:radial-gradient(circle,rgba(188,216,239,.3),rgba(188,216,239,0) 70%);}
+  .g-star{position:absolute;display:block;width:var(--s,8px);height:var(--s,8px);
+    background:var(--c,#fff);opacity:var(--o,.8);
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    transform:translate(-50%,-50%);}
+  .g-star.tiny{background:var(--c,#fff);clip-path:none;border-radius:50%;}
+  .gallery-grid{position:relative;z-index:1;display:grid;gap:34px;}
+  .gallery-grid .ph{height:250px;transition:transform .3s, box-shadow .3s, opacity .3s;}
+  .gallery-grid .ph:hover{transform:scale(1.02);}
+  .gallery-grid .ph.lit,
+  .gallery-grid .ph:hover{
+    box-shadow:0 0 22px rgba(255,255,255,.95),0 0 48px rgba(255,255,255,.55);
+  }
+  .gallery-grid .ph.dim{opacity:.3;}
+
+  /* 画廊深蓝背景 */
+  #view-gallery, #view-cat-mountain, #view-cat-sea, #view-cat-city, #view-cat-forest{background:linear-gradient(180deg,#15273f,#1d3554);min-height:100vh;color:#eef4fa;}
+  #view-gallery .section-title, #view-cat-mountain .section-title, #view-cat-sea .section-title, #view-cat-city .section-title, #view-cat-forest .section-title{color:#f4f9ff;}
+  #view-gallery .section-sub, #view-cat-mountain .section-sub, #view-cat-sea .section-sub, #view-cat-city .section-sub, #view-cat-forest .section-sub{color:#b7cbe2;}
+  #view-gallery .filter-bar button{border-color:rgba(195,214,226,.4);color:#cfe0ef;}
+  #view-gallery .filter-bar button.active,
+  #view-gallery .filter-bar button:hover{background:#eaf3f9;color:#1d3554;border-color:#eaf3f9;}
+  #view-gallery .gallery-path .gallery-svg .galaxy-core, #view-cat-mountain .gallery-path .gallery-svg .galaxy-core, #view-cat-sea .gallery-path .gallery-svg .galaxy-core, #view-cat-city .gallery-path .gallery-svg .galaxy-core, #view-cat-forest .gallery-path .gallery-svg .galaxy-core{stroke:#e8f2ff;opacity:.85;}
+  #view-gallery .gallery-tip{color:#b7cbe2;opacity:.75;margin-top:34px;}
+
+  /* ===== 游记 ===== */
+  .story-list{display:grid;gap:28px;}
+  .story-card{
+    display:grid;grid-template-columns:280px 1fr;gap:28px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  .story-card .ph{height:100%;min-height:220px;border-radius:0;}
+  .story-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .story-extra{width:100%;border-radius:10px;margin:4px 0 16px;}
+  .story-extra-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 16px;}
+  .story-extra-row img{width:100%;border-radius:10px;object-fit:cover;}
+  .story-body{padding:28px 28px 28px 0;}
+  .story-meta{font-size:.82rem;color:var(--accent);letter-spacing:.15em;margin-bottom:10px;}
+  .story-body h3{font-size:1.3rem;margin-bottom:12px;}
+  .story-body p{color:var(--ink-soft);margin-bottom:16px;}
+  .read-more{font-size:.9rem;color:var(--accent);letter-spacing:.08em;cursor:pointer;background:none;border:none;padding:0;}
+  .read-more:hover{text-decoration:underline;}
+
+  /* ===== 手记详情 · 帷幕页 ===== */
+  .curtain-stage{position:relative;min-height:100vh;}
+  .article-wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:70px 24px 90px;}
+  .back-link{display:inline-block;font-size:.88rem;color:var(--accent);letter-spacing:.1em;margin-bottom:26px;}
+  .back-link:hover{text-decoration:underline;}
+  .article-wrap .story-meta{font-size:.82rem;color:var(--accent);letter-spacing:.15em;margin-bottom:10px;}
+  .article-wrap h2{font-size:1.6rem;letter-spacing:.06em;margin-bottom:22px;line-height:1.7;}
+  .article-body .story-day{font-size:.88rem;color:var(--accent);letter-spacing:.12em;margin:22px 0 8px;font-weight:600;}
+  .article-body .story-day:first-child{margin-top:0;}
+  .article-body p{color:var(--ink-soft);margin-bottom:16px;line-height:1.95;}
+
+  .curtain{position:fixed;inset:0;height:100vh;z-index:30;display:flex;overflow:hidden;}
+  .curtain.opened{pointer-events:none;}
+  .curtain-half{flex:1;position:relative;transition:transform 1.25s cubic-bezier(.76,0,.24,1);}
+  .curtain-left{
+    background:linear-gradient(115deg,#d6e9f5 0%,#bcd9ec 55%,#a4cbe5 100%);
+    transform-origin:left center;
+  }
+  .curtain-right{
+    background:linear-gradient(245deg,#d6e9f5 0%,#bcd9ec 55%,#a4cbe5 100%);
+    transform-origin:right center;
+  }
+  .curtain.opened .curtain-left{transform:translateX(-102%);}
+  .curtain.opened .curtain-right{transform:translateX(102%);}
+  /* 帷幕褶皱 */
+  .curtain-half::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 14px,rgba(61,126,166,.12) 14px 28px);
+  }
+  .curtain-stars{position:absolute;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 12% 18%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 28% 32%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(2.2px 2.2px at 44% 12%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 62% 26%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(2px 2px at 78% 16%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 90% 34%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 20% 58%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(2.2px 2.2px at 38% 72%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 56% 60%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.9px 1.9px at 72% 76%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 86% 58%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(2px 2px at 8% 80%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 30% 88%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 66% 90%,#2f6f9e 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 92% 84%,#2f6f9e 50%,transparent 51%);
+    animation:starTwinkle 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes starTwinkle{from{opacity:.55;}to{opacity:1;}}
+  .curtain-cord{
+    position:absolute;left:50%;top:50%;z-index:31;transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    background:none;border:none;cursor:pointer;color:#2a5d8c;
+  }
+  .curtain-cord .ribbon{
+    width:14px;height:120px;border-radius:8px;
+    background:linear-gradient(#f3e2b6,#e6c98a);
+    box-shadow:0 2px 10px rgba(0,0,0,.25);
+  }
+  .curtain-cord .knob{
+    width:46px;height:46px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff,#e6c98a);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;color:#2a5d8c;box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  .curtain-cord .cord-label{font-size:.82rem;letter-spacing:.25em;opacity:.9;}
+  .curtain.opened .curtain-cord{opacity:0;pointer-events:none;transition:opacity .3s;}
+  .curtain-hint{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);z-index:31;color:rgba(42,93,140,.85);font-size:.85rem;letter-spacing:.2em;}
+  @media(max-width:600px){
+    .article-wrap{padding:48px 20px 70px;}
+    .curtain-cord .ribbon{height:90px;}
+  }
+
+  /* ===== 关于 ===== */
+  .about-wrap{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start;}
+  .avatar{
+    aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+    background:var(--bg-soft);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .about-text h2{margin-bottom:16px;}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;}
+  .gear-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px;}
+  .gear-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .gear-item h4{font-size:1rem;margin-bottom:6px;}
+  .gear-item span{font-size:.88rem;color:var(--ink-soft);}
+  a.gear-item{display:block;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s,border-color .3s;}
+  a.gear-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 6px 18px rgba(61,126,166,.16);}
+  a.gear-item h4{color:var(--accent);}
+  .who-card{max-width:640px;margin:24px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 32px;text-align:center;}
+  .who-card h3{font-family:"Noto Serif SC",serif;font-size:1.25rem;margin-bottom:14px;}
+  .who-card p{line-height:2;color:var(--ink-soft);font-size:1rem;}
+  .who-card .who-name{font-size:1.15rem;color:var(--ink);letter-spacing:.05em;margin-top:10px;}
+  .who-info{margin-top:22px;display:grid;gap:14px;text-align:left;}
+  .who-info .row{display:flex;gap:12px;align-items:baseline;border-top:1px dashed var(--line);padding-top:14px;}
+  .who-info .label{flex:0 0 96px;font-weight:600;color:var(--accent);font-size:.92rem;}
+  .who-info .value{flex:1;line-height:1.8;color:var(--ink-soft);font-size:.95rem;}
+  .origin-intro{max-width:760px;margin:0 auto;text-align:center;}
+  .origin-intro p{line-height:2;color:var(--ink-soft);margin-bottom:16px;}
+  .origin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;}
+  .origin-fig{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .origin-fig img{width:100%;height:190px;object-fit:cover;display:block;}
+  .origin-fig figcaption{padding:12px 16px;font-size:.88rem;color:var(--ink-soft);line-height:1.7;}
+  .origin-fig figcaption strong{display:block;color:var(--ink);font-family:"Noto Serif SC",serif;margin-bottom:4px;}
+
+  /* ===== 联系 ===== */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;}
+  .contact-info h2{margin-bottom:16px;}
+  .contact-info p{color:var(--ink-soft);margin-bottom:24px;}
+  .contact-info ul{list-style:none;display:grid;gap:12px;}
+  .contact-info li{color:var(--ink-soft);}
+  .contact-info li strong{color:var(--ink);margin-right:8px;}
+  form{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  label{font-size:.88rem;color:var(--ink-soft);display:block;margin-bottom:6px;}
+  input,textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;
+    background:var(--bg);font-family:inherit;font-size:.95rem;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  textarea{min-height:120px;resize:vertical;}
+  .submit-btn{
+    background:var(--ink);color:var(--bg);border:none;padding:13px 28px;border-radius:30px;
+    font-size:.95rem;letter-spacing:.15em;cursor:pointer;transition:.25s;justify-self:start;
+  }
+  .submit-btn:hover{background:var(--accent);}
+
+  /* ===== 页脚 ===== */
+  footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--ink-soft);font-size:.85rem;letter-spacing:.1em;}
+
+  /* ===== 点击特效层 ===== */
+  .feature-grid .ph{cursor:pointer;}
+  #fxOverlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+    background-size:cover;background-position:center;}
+  #fxOverlay::after{content:"";position:absolute;inset:0;background:rgba(20,32,42,.18);}
+  #fxOverlay.show{display:flex;animation:fadeIn .3s ease;}
+  #fxOverlay > *{position:relative;z-index:1;}
+  #fxOverlay.fx-wind{animation:windShift 3.2s ease-in-out infinite;}
+  @keyframes windShift{0%,100%{background-position:left center;}50%{background-position:right center;}}
+  .fx-bg-seagull{background-image:url("assets/fx-seagull.jpg");}
+  .fx-bg-mist{background-image:url("assets/fx-mist.jpg");}
+  .fx-bg-snow{background-image:url("assets/fx-snow.jpg");}
+  .fx-bg-flag{background-image:url("assets/fx-flag.jpg");}
+  .fx-stage{position:relative;width:100%;height:100%;overflow:hidden;}
+  .fx-tip{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:.85rem;letter-spacing:.12em;z-index:2;}
+
+  /* 海鸥 */
+  .gull{position:absolute;width:46px;height:20px;animation:gullFly 4.2s linear forwards;}
+  .gull svg{width:100%;height:100%;animation:gullFlap .4s ease-in-out infinite;}
+  @keyframes gullFly{
+    0%{transform:translateX(-18vw) translateY(0);}
+    50%{transform:translateX(45vw) translateY(-34px);}
+    100%{transform:translateX(115vw) translateY(0);}
+  }
+  @keyframes gullFlap{0%,100%{transform:scaleY(1);}50%{transform:scaleY(.55);}}
+
+  /* 云雾 */
+  .mist{position:absolute;bottom:-12%;border-radius:50%;background:rgba(255,255,255,.28);filter:blur(28px);
+    animation:mistRise 4.4s ease-in forwards;}
+  @keyframes mistRise{
+    0%{transform:translateY(0) scale(1);opacity:0;}
+    25%{opacity:.85;}
+    100%{transform:translateY(-130vh) scale(1.7);opacity:0;}
+  }
+
+  /* 首页点击 · 小飞机 */
+  .plane-burst{position:fixed;left:0;top:0;z-index:150;pointer-events:none;}
+  .plane{position:absolute;width:46px;transform:translate(-50%,-50%);animation:planeFly 1.15s cubic-bezier(.2,.7,.3,1) forwards;}
+  .plane svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 4px rgba(45,75,95,.25));}
+  .plane-trail{position:absolute;left:0;top:0;width:84px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(61,126,166,.45),transparent);
+    transform-origin:left center;transform:translate(-50%,-50%) rotate(-28deg);
+    animation:trailFade 1.15s ease-out forwards;}
+  .plane-burst.to-left .plane{animation-name:planeFlyL;}
+  .plane-burst.to-left .plane-trail{transform:translate(-50%,-50%) rotate(28deg);}
+  @keyframes planeFly{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(0deg);}
+    18%{opacity:1;}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx,120px)),calc(-50% + var(--dy,-150px))) rotate(16deg);}
+  }
+  @keyframes planeFlyL{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.5) scaleX(-1) rotate(0deg);}
+    18%{opacity:1;}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx,-120px)),calc(-50% + var(--dy,-150px))) scaleX(-1) rotate(-16deg);}
+  }
+  @keyframes trailFade{0%{opacity:0;}20%{opacity:.9;}100%{opacity:0;}}
+
+  /* 画廊点击 · 小星星 */
+  .star-burst{position:fixed;left:0;top:0;z-index:150;pointer-events:none;}
+  .star{position:absolute;transform:translate(-50%,-50%);animation:starPop .9s ease-out forwards;}
+  .star svg{width:100%;height:100%;display:block;}
+  @keyframes starPop{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0deg);}
+    20%{opacity:1;}
+    100%{opacity:0;transform:translate(calc(-50% + var(--sx,0px)),calc(-50% + var(--sy,-40px))) scale(1) rotate(var(--sr,40deg));}
+  }
+
+  /* 雪山 */
+  .snow{position:absolute;left:50%;top:50%;width:min(82vw,720px);
+    animation:snowIn 3.6s ease forwards;}
+  @keyframes snowIn{
+    0%{opacity:0;transform:translate(-50%,-38%);}
+    100%{opacity:1;transform:translate(-50%,-50%);}
+  }
+
+  /* 经幡 */
+  .flags{position:absolute;top:36%;left:0;right:0;}
+  .flag-line{position:relative;height:2px;background:rgba(255,255,255,.55);}
+  .flag{position:absolute;top:2px;width:26px;height:34px;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+    animation:flagWave 1.6s ease-in-out infinite;}
+  @keyframes flagWave{0%,100%{transform:rotate(-7deg);}50%{transform:rotate(9deg);}}
+
+  /* 滚动渐显 */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:900px){
+    .feature-grid{grid-template-columns:repeat(2,1fr);}
+    .wish-grid,.utopia-grid,.origin-grid{grid-template-columns:repeat(2,1fr);}
+    .story-card{grid-template-columns:1fr;}
+    .story-card .ph{min-height:180px;}
+    .story-body{padding:24px;}
+    .about-wrap,.contact-wrap{grid-template-columns:1fr;}
+    .gear-list{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:16px 24px;gap:18px;
+    }
+    .nav-links.open{display:flex;}
+    .menu-btn{display:block;}
+    .gallery-grid .ph-wrap{width:82%;}
+    .gallery-grid .ph-wrap .ph{height:220px;}
+    .ph-wrap .hover-note{width:auto;max-width:80%;}
+    .ph-wrap:nth-child(odd) .hover-note{left:14px;padding-left:0;}
+    .ph-wrap:nth-child(even) .hover-note{right:14px;padding-right:0;}
+    .feature-grid{grid-template-columns:1fr;}
+    .cat-entry-grid,.wish-grid,.utopia-grid,.origin-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航栏 ===== -->
+<header>
+  <nav class="nav">
+    <a href="#/home" class="brand">旅途<span>碎片</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#/home" data-page="home">首页</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<!-- ===== 视图：首页 ===== -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="eyebrow">TRAVEL PHOTOGRAPHY</div>
+    <h1>我原以为我的人生会是一条直线……<br>但它更像是一系列瞬间的集合。</h1>
+    <p>《心灵奇旅》（美国，2020）</p>
+    <div class="scroll-hint">听闻远方有你，与我跋涉千里</div>
+  </div>
+
+  <div class="container">
+    <section>
+      <h2 class="section-title reveal">精选瞬间</h2>
+      <p class="section-hint reveal">点击图片，解锁记忆落点</p>
+      <div class="feature-grid">
+        <div class="ph reveal ph-photo-1" data-fx="seagull">
+          <div class="caption"><span class="tag">秦皇岛</span><br>海边的灯塔</div>
+        </div>
+        <div class="ph reveal ph-photo-2" data-fx="mist">
+          <div class="caption"><span class="tag">信阳 · 南湾湖</span><br>晨雾中的群岛</div>
+        </div>
+        <div class="ph reveal ph-photo-3" data-fx="snowmountain">
+          <div class="caption"><span class="tag">藏北高原</span><br>雪山与圣湖</div>
+        </div>
+        <div class="ph reveal ph-photo-4" data-fx="prayerflag">
+          <div class="caption"><span class="tag">云南 · 香格里拉</span><br>经幡与蓝天</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title reveal">照片分类</h2>
+      <p class="section-sub reveal">选一处场景，走进对应的记忆</p>
+      <div class="cat-entry-grid">
+        <a class="cat-entry reveal ce-mountain" href="#/cat-mountain">
+          <div class="ce-mask"></div>
+          <div class="ce-title">山川</div>
+          <div class="ce-sub">雪峰与山岗</div>
+        </a>
+        <a class="cat-entry reveal ce-sea" href="#/cat-sea">
+          <div class="ce-mask"></div>
+          <div class="ce-title">海洋</div>
+          <div class="ce-sub">渤海的浪与落日</div>
+        </a>
+        <a class="cat-entry reveal ce-city" href="#/cat-city">
+          <div class="ce-mask"></div>
+          <div class="ce-title">城市</div>
+          <div class="ce-sub">江城与夜色烟火</div>
+        </a>
+        <a class="cat-entry reveal ce-forest" href="#/cat-forest">
+          <div class="ce-mask"></div>
+          <div class="ce-title">森林</div>
+          <div class="ce-sub">林间与校园大道</div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title reveal">更多篇章</h2>
+      <p class="section-sub reveal">从这里走进每一个独立的小世界</p>
+      <div class="cat-entry-grid">
+        <a class="cat-entry reveal ce-gallery" href="#/gallery">
+          <div class="ce-mask"></div>
+          <div class="ce-title">画廊</div>
+          <div class="ce-sub">全部照片与记忆落点</div>
+        </a>
+        <a class="cat-entry reveal ce-stories" href="#/stories">
+          <div class="ce-mask"></div>
+          <div class="ce-title">手记</div>
+          <div class="ce-sub">路上写下的只言片语</div>
+        </a>
+        <a class="cat-entry reveal ce-about" href="#/about">
+          <div class="ce-mask"></div>
+          <div class="ce-title">关于</div>
+          <div class="ce-sub">记录这些碎片的人</div>
+        </a>
+        <a class="cat-entry reveal ce-contact" href="#/contact">
+          <div class="ce-mask"></div>
+          <div class="ce-title">联系</div>
+          <div class="ce-sub">聊聊路上的故事</div>
+        </a>
+        <a class="cat-entry reveal ce-wish" href="#/wish">
+          <div class="ce-mask"></div>
+          <div class="ce-title">以后想去哪</div>
+          <div class="ce-sub">还没抵达的远方清单</div>
+        </a>
+        <a class="cat-entry reveal ce-utopia" href="#/utopia">
+          <div class="ce-mask"></div>
+          <div class="ce-title">心中的乌托邦</div>
+          <div class="ce-sub">想象里最安宁的角落</div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <p class="quote reveal">
+        答案都在路上，自由都在风里。
+        <small>— 拍摄手记</small>
+      </p>
+      <p class="home-tip reveal">点击空白处，有小惊喜</p>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：画廊 ===== -->
+<section class="view" id="view-gallery">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">摄影画廊</h2>
+      <p class="section-sub reveal">全部照片，悬停查看拍摄地点</p>
+      <div class="gallery-path">
+        <svg class="gallery-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="galaxy-halo" d="M 50 0 C 15 12, 85 25, 50 37 C 15 50, 85 62, 50 75 C 15 87, 85 93, 50 100"/>
+          <path class="galaxy-core" d="M 50 0 C 15 12, 85 25, 50 37 C 15 50, 85 62, 50 75 C 15 87, 85 93, 50 100"/>
+        </svg>
+        <div class="galaxy-stars">
+          <div class="nebula" style="left:50%;top:18%;width:34%;height:12%;transform:translate(-50%,-50%)"></div>
+          <div class="nebula" style="left:50%;top:50%;width:36%;height:13%;transform:translate(-50%,-50%)"></div>
+          <div class="nebula" style="left:50%;top:82%;width:34%;height:12%;transform:translate(-50%,-50%)"></div>
+          <i class="g-star" style="left:50%;top:3%;--s:12px;--o:.95"></i>
+          <i class="g-star tiny" style="left:38%;top:7%;--s:5px;--o:.6"></i>
+          <i class="g-star tiny" style="left:62%;top:9%;--s:6px;--o:.7"></i>
+          <i class="g-star" style="left:28%;top:13%;--s:8px;--o:.75"></i>
+          <i class="g-star tiny" style="left:74%;top:16%;--s:5px;--o:.55"></i>
+          <i class="g-star" style="left:40%;top:20%;--s:9px;--o:.85"></i>
+          <i class="g-star tiny" style="left:60%;top:24%;--s:5px;--o:.6"></i>
+          <i class="g-star tiny" style="left:24%;top:27%;--s:6px;--o:.7"></i>
+          <i class="g-star" style="left:70%;top:30%;--s:8px;--o:.7"></i>
+          <i class="g-star" style="left:50%;top:35%;--s:10px;--o:.95"></i>
+          <i class="g-star tiny" style="left:30%;top:42%;--s:6px;--o:.65"></i>
+          <i class="g-star" style="left:66%;top:46%;--s:9px;--o:.8"></i>
+          <i class="g-star tiny" style="left:42%;top:50%;--s:5px;--o:.55"></i>
+          <i class="g-star tiny" style="left:74%;top:55%;--s:6px;--o:.65"></i>
+          <i class="g-star" style="left:28%;top:58%;--s:8px;--o:.7"></i>
+          <i class="g-star tiny" style="left:58%;top:62%;--s:5px;--o:.6"></i>
+          <i class="g-star" style="left:38%;top:68%;--s:9px;--o:.85"></i>
+          <i class="g-star tiny" style="left:68%;top:72%;--s:6px;--o:.7"></i>
+          <i class="g-star" style="left:50%;top:74%;--s:10px;--o:.95"></i>
+          <i class="g-star tiny" style="left:30%;top:80%;--s:5px;--o:.6"></i>
+          <i class="g-star" style="left:64%;top:84%;--s:8px;--o:.75"></i>
+          <i class="g-star tiny" style="left:40%;top:88%;--s:6px;--o:.65"></i>
+          <i class="g-star tiny" style="left:72%;top:91%;--s:5px;--o:.55"></i>
+          <i class="g-star" style="left:26%;top:93%;--s:8px;--o:.7"></i>
+          <i class="g-star" style="left:52%;top:96%;--s:9px;--o:.85"></i>
+          <i class="g-star tiny" style="left:46%;top:99%;--s:5px;--o:.6"></i>
+          <i class="g-star tiny" style="left:20%;top:20%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:82%;top:35%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:18%;top:66%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:80%;top:88%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:57%;top:13%;--s:5px;--o:.7;--c:#ffe9b8"></i>
+          <i class="g-star tiny" style="left:45%;top:55%;--s:5px;--o:.7;--c:#ffe9b8"></i>
+          <i class="g-star tiny" style="left:55%;top:86%;--s:5px;--o:.7;--c:#ffe9b8"></i>
+          <i class="g-star tiny" style="left:34%;top:10%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:68%;top:18%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:44%;top:28%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:58%;top:33%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:24%;top:36%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:76%;top:44%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:36%;top:48%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:62%;top:57%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:22%;top:62%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:70%;top:66%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:44%;top:73%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:58%;top:79%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:32%;top:86%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:66%;top:94%;--s:4px;--o:.4"></i>
+          <i class="g-star tiny" style="left:48%;top:44%;--s:3px;--o:.3"></i>
+          <i class="g-star tiny" style="left:52%;top:64%;--s:3px;--o:.3"></i>
+          <i class="g-star tiny" style="left:30%;top:52%;--s:4px;--o:.35"></i>
+          <i class="g-star tiny" style="left:72%;top:26%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:26%;top:76%;--s:3px;--o:.35"></i>
+          <i class="g-star tiny" style="left:74%;top:80%;--s:4px;--o:.4"></i>
+        </div>
+      <div class="gallery-grid filter-all" id="galleryGrid">
+        <div class="ph-wrap" data-cat="mountain">
+          <div class="ph ph-mtn-1">
+            <div class="caption"><span class="tag">川西</span><br>雪峰下的草甸溪流</div>
+          </div>
+          <div class="hover-note">2025年夏，高三来临前的安宁</div>
+        </div>
+        <div class="ph-wrap" data-cat="sea">
+          <div class="ph ph-sea-1">
+            <div class="caption"><span class="tag">秦皇岛</span><br>礁石上拍岸的白浪</div>
+          </div>
+          <div class="hover-note">2019年夏，家人陪伴，海风轻抚</div>
+        </div>
+        <div class="ph-wrap" data-cat="city">
+          <div class="ph ph-city-1">
+            <div class="caption"><span class="tag">武汉</span><br>隔江相望的黄鹤楼</div>
+          </div>
+          <div class="hover-note">望得到的是烟火人间，望不到的是旧时少年</div>
+        </div>
+        <div class="ph-wrap" data-cat="forest">
+          <div class="ph ph-forest-1">
+            <div class="caption"><span class="tag">黄海森林公园</span><br>水杉林间的落日金光</div>
+          </div>
+          <div class="hover-note">2018年秋，童年的温馨</div>
+        </div>
+        <div class="ph-wrap" data-cat="mountain">
+          <div class="ph ph-mtn-2">
+            <div class="caption"><span class="tag">滇北</span><br>云雾漫过的山岗</div>
+          </div>
+          <div class="hover-note">2026年夏，在美景之中享受十八岁生日</div>
+        </div>
+        <div class="ph-wrap" data-cat="sea">
+          <div class="ph ph-sea-2">
+            <div class="caption"><span class="tag">秦皇岛</span><br>落日余晖与归鸟</div>
+          </div>
+          <div class="hover-note">家人常相伴，飞鸟相与还</div>
+        </div>
+        <div class="ph-wrap" data-cat="city">
+          <div class="ph ph-city-2">
+            <div class="caption"><span class="tag">武汉</span><br>樱花与长江大桥的黄昏</div>
+          </div>
+          <div class="hover-note">2026年夏，第一次与武汉邂逅</div>
+        </div>
+        <div class="ph-wrap" data-cat="forest">
+          <div class="ph ph-forest-2">
+            <div class="caption"><span class="tag">张家界</span><br>云雾里的石柱峰林</div>
+          </div>
+          <div class="hover-note">2024年夏，重回大自然</div>
+        </div>
+        <div class="ph-wrap" data-cat="city">
+          <div class="ph ph-city-3">
+            <div class="caption"><span class="tag">大连</span><br>坡巷深处的城市夜色</div>
+          </div>
+          <div class="hover-note">2024年春，疫情后的烟火日常</div>
+        </div>
+        <div class="ph-wrap" data-cat="forest">
+          <div class="ph ph-forest-3">
+            <div class="caption"><span class="tag">华科</span><br>梧桐掩映的校园林荫道</div>
+          </div>
+          <div class="hover-note">从现在开始，一切又是新的开始</div>
+        </div>
+      </div>
+      </div>
+      <p class="home-tip gallery-tip reveal">点击屏幕任意位置，有小惊喜</p>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：分类子页 · 山川 ===== -->
+<section class="view" id="view-cat-mountain">
+  <div class="container">
+    <section>
+      <a class="back-link" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">山川</h2>
+      <p class="section-sub reveal">雪峰与山岗</p>
+      <div class="gallery-path"><div class="gallery-grid" id="cat-mountain"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：分类子页 · 海洋 ===== -->
+<section class="view" id="view-cat-sea">
+  <div class="container">
+    <section>
+      <a class="back-link" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">海洋</h2>
+      <p class="section-sub reveal">渤海的浪与落日</p>
+      <div class="gallery-path"><div class="gallery-grid" id="cat-sea"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：分类子页 · 城市 ===== -->
+<section class="view" id="view-cat-city">
+  <div class="container">
+    <section>
+      <a class="back-link" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">城市</h2>
+      <p class="section-sub reveal">江城与夜色烟火</p>
+      <div class="gallery-path"><div class="gallery-grid" id="cat-city"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：分类子页 · 森林 ===== -->
+<section class="view" id="view-cat-forest">
+  <div class="container">
+    <section>
+      <a class="back-link" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">森林</h2>
+      <p class="section-sub reveal">林间与校园大道</p>
+      <div class="gallery-path"><div class="gallery-grid" id="cat-forest"></div></div>
+    </section>
+  </div>
+</section>
+
+<section class="view" id="view-stories">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">旅途手记</h2>
+      <p class="section-sub reveal">照片之外，路上写下的只言片语</p>
+      <div class="story-list">
+        <article class="story-card reveal">
+          <div class="ph story-photo"><img src="assets/qhd-story-1.webp" alt="秦皇岛海边落日"></div>
+          <div class="story-body">
+            <div class="story-meta">2025 · 秦皇岛</div>
+            <h3>秦皇岛：渤海之滨的落日与长城</h3>
+            <p>把脚步停在渤海之滨。黄昏漫上来的时候，落日垂在海面，一只飞鸟恰好划过，滩上的人静静站着，任由霞光铺满整片海。</p>
+            <p>去往老龙头，才真切看见长城入海的模样。古老的城墙迎着万顷蓝海，海风穿过砖石，千百年的厚重，与眼前翻涌的海浪融为一体。原来最好的旅途，就是看海、追落日，与山海相逢。</p>
+            <img class="story-extra" src="assets/qhd-story-2.webp" alt="老龙头长城入海">
+            <a class="read-more" href="#/story-qhd">阅读全文 →</a>
+          </div>
+        </article>
+        <article class="story-card reveal">
+          <div class="ph story-photo"><img src="assets/wh-1.webp" alt="武汉长江与大桥"></div>
+          <div class="story-body">
+            <div class="story-meta">2025 · 武汉</div>
+            <h3>武汉：江风与灯火，一座城的江湖气</h3>
+            <p>沿长江边走了很久，江面开阔，货轮缓缓驶过，一座座大桥横跨南北，把城市连成一片。高楼顺着江岸铺展开来，云压得很低，江水被天光染成一片透亮的蓝。</p>
+            <p>夜里登上黄鹤楼，飞檐在灯光里一层层亮起，光束穿过夜空，楼下游人往来，千年的诗句与眼前的灯火撞在一起。</p>
+            <div class="story-extra-row">
+              <img src="assets/wh-2.webp" alt="黄鹤楼夜景">
+              <img src="assets/wh-3.webp" alt="武汉城市航拍">
+            </div>
+            <p>转天再看这座城，广场、车流与彩虹一起铺展开来。武汉的江湖气，是大江大河的开阔，也是烟火人间的热闹。</p>
+            <a class="read-more" href="#/story-wh">阅读全文 →</a>
+          </div>
+        </article>
+        <article class="story-card reveal">
+          <div class="ph story-photo"><img src="assets/yn-1.webp" alt="虎跳峡峡谷栈道"></div>
+          <div class="story-body">
+            <div class="story-meta">2025 · 云南</div>
+            <h3>云南：峡谷激流，与风里的经幡</h3>
+            <p>奔赴金沙江畔，邂逅虎跳峡的壮阔。沿木质栈道向前望，高耸陡峭的峡谷向远方绵延，远处雪峰静静伫立，澄澈碧绿的江水在乱石间奔涌。</p>
+            <p>浪涛撞击巨石，翻起阵阵水雾，山野间满是震撼的力量。再遇漫天飞扬的经幡，五彩旗帛顺着风的轨迹盘旋舒展，在澄澈蓝天下轻轻飘荡，风每拂过一次，便是一次祈愿。</p>
+            <div class="story-extra-row">
+              <img src="assets/yn-2.webp" alt="峡谷激流与巨石">
+              <img src="assets/yn-3.webp" alt="风中经幡">
+            </div>
+            <p>山河浩荡，风载祝福。站在这片土地上，才真切感受到自然的磅礴与信仰的温柔，所有喧嚣，都被长风与激流抚平。</p>
+            <a class="read-more" href="#/story-yn">阅读全文 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：手记详情 · 秦皇岛（帷幕） ===== -->
+<section class="view" id="view-story-qhd">
+  <div class="curtain-stage" id="qhdStage">
+    <div class="article-wrap">
+      <a class="back-link" href="#/stories">← 返回手记</a>
+      <div class="story-meta">2018 · 秦皇岛</div>
+      <h2>秦皇岛旅行日记：在山海之间，把日子过成潮汐</h2>
+      <div class="article-body">
+        <div class="story-day">2018年7月12日 晴 · 河南周口—北戴河</div>
+        <p>高铁从北戴河出来，窗外的平原慢慢变窄，远处的天际线被一道灰蓝色的影子截断。我知道那是海的方向。在北戴河站下车的时候，空气里已经有了咸味，不浓，像有人把海盐撒在风里，再远远地搅匀。订的民宿在北戴河刘庄一带，八十多块一晚，房间不大，但窗户朝东，老板说“你明早不用出门就能看见天边红起来”。我放下包，没急着去景点，先沿着街走了一段。路边卖皮皮虾的摊子刚收，塑料盆底剩一层浅水，映着傍晚的天光。</p>
+        <p>傍晚去了老虎石。免费的沙滩，礁石黑黢黢地蹲在浅水里，浪打上来碎成白沫，又退回去。有人在放风筝，线拉得很高，风筝在橘红色的天幕上只剩一个抖动的黑点。我脱了鞋踩水，七月的海水温温的，脚底下的沙被潮水抽走时有一种轻微的、被挽留的错觉。落日沉得很快，几分钟前还挂在海平面上方一寸，转眼就只剩一道烫金的边。回民宿的路上买了半斤盐水皮皮虾，坐在窗边剥，壳硬，指尖被扎了一下，但虾肉甜得干净，蘸一点醋就够了。</p>
+        <div class="story-day">7月13日 晴 · 鸽子窝—西港花园</div>
+        <p>四点的闹钟。天是全黑的，民宿楼道里已经有动静，拖鞋声、拉链声、低声说话的声音混在一起，像一支临时拼凑的赶海队伍。打车到鸽子窝公园门口，门票25元，线上买的，刷码进去。鹰角亭方向已经站满了人，长焦镜头一排排架着，像某种沉默的仪式。我找了个靠边的位置，把外套拉链拉到下巴。海是暗的，天也是暗的，只有远处海平线那里有一线极淡的、说不清是灰还是紫的光。</p>
+        <p>快五点的时候，那线光开始变颜色。先是浅粉，然后橘红从底下渗上来，像有人在水面下慢慢点了一盏灯。太阳露头的速度比想象中快，一颗橙红色的圆，边缘被海面的水汽咬得微微发毛，然后一寸一寸地、几乎是笨拙地往上爬。海面被它拖出一道晃动的光路，从远处一直铺到脚下的沙滩。旁边一个女孩小声说了句“值了”。我忽然理解了为什么古人要为一个日出写一首词，那种光落在脸上的时候，你什么都不想想，只是觉得早起这件小事，原来可以这么值。</p>
+        <p>日出看完，人群散得很快。我在鸽子窝又待了一会儿，湿地的芦苇里有鸟在叫，听不清是什么鸟，但叫声又细又密，像有人在远处抖一块绸布。</p>
+        <p>中午回民宿补了一觉，下午去了西港花园。免费的老港改造区，铁轨还嵌在地里，枕木之间长出了草和花，旧仓库的红砖墙上爬着锈色的水渍。海风穿过铁轨和花丛，带着一种工业废墟被植物慢慢吃掉的气息。人很少，我沿着临海的栈道走了很久，看一艘拖船慢慢从港口挪出去。傍晚的光斜着打过来，铁轨的金属面亮成两条细线，一直伸到看不见的地方。这里不是那种会让你“哇”出来的地方，但它让你想坐下来，什么也不做。</p>
+        <p>晚上去了秦皇小巷。到的时候八点刚过，人正多，青石板路上挤得走不动，红灯笼从头顶垂下来，把每个人的脸都照得暖烘烘的。要了一份煎焖子，外皮煎得焦脆，里面还是糯的，麻酱和蒜汁混在一起，咸香里带一点冲。又吃了一串烤油边，油脂在嘴里爆开的时候，旁边摊位的汉服姑娘正在招呼客人，声音脆亮。秦皇小巷的好处在于它不装作“老”，它就是一条干干净净的、明码标价的小吃街，古风是壳，烟火是核，壳好看，核也好吃。</p>
+        <div class="story-day">7月14日 晴转多云 · 山海关—老龙头</div>
+        <p>从北戴河到山海关，公交晃晃悠悠一个多小时。车窗外的风景从海岸线变成灰扑扑的城区，再变成城墙的轮廓。“天下第一关”的城楼比照片里要沉，匾额大得有点不讲道理，站在底下抬头看，脖子会酸。我没急着登楼，先钻进了古城的老街。石板路磨得发亮，两边的铺子有卖花生糕的，有卖文创雪糕的，也有门脸很旧的杂货店，货架上的灰尘和光线一样厚。在四条包子铺排队买了两个猪肉包，皮薄，咬开的时候汤汁差点滴到手上，烫得吸了一口气，但馅是真的鲜。</p>
+        <p>下午去老龙头。门票六十，进去之后沿着城墙一直走，走到澄海楼前面，长城忽然不再往山上去，而是朝着海面直直地扎下去。入海石城那段青砖被海浪拍了几百年，底部长满了细碎的贝壳，灰黑色的墙体和深蓝色的海水贴在一起，视觉上有一种不讲道理的和谐。我站在“天开海岳”碑旁边，潮水正在涨，浪撞上石基的时候闷响一声，水花溅起来又落回去。长城在这里不再是“屏障”，它变成了一根伸向大海的手指，想知道水有多深。</p>
+        <p>回程的路上，司机说你们外地人总把老龙头当“终点”，但本地人觉得它就是长城在伸懒腰。我想了想，觉得这个说法比任何导游词都好。</p>
+        <div class="story-day">7月15日 多云 · 阿那亚</div>
+        <p>去阿那亚这件事，提前一天在APP上抢了孤独图书馆的预约名额，每天九点半放次日的票，每人一年限两次，手慢就没有了。从北戴河打车过去四十多分钟，园区是封闭管理的，凭预约码进。</p>
+        <p>孤独图书馆比照片里小。灰色的混凝土外墙被海风蚀出细密的颗粒感，它就那样孤零零地站在沙滩上，背后是海，面前也是海，像一个从陆地上被遗忘的句子。脱鞋进去，里面很安静，高的穹顶把声音都收走了，只剩书页翻动和远处闷闷的海浪。落地窗前面摆着皮质沙发，我坐下来，没有拿书，只是看窗外。海是灰蓝色的，天是灰白色的，交界线模糊，像一块被水洗过很多次的旧布。一个女生坐在旁边，托着腮看海，看了很久，很久。</p>
+        <p>下午在园区里走了一圈，礼堂的白墙在阴天里反而更干净，像一块立在海边的方糖。阿那亚的好不在于那些建筑本身，而在于它给你一种被允许“什么都不做”的气氛。城市里发呆是需要理由的，这里不需要。</p>
+        <p>傍晚回到海港区，在公富庄夜市补了一顿。烤生蚝十块钱三个，蒜蓉堆得满满的，蚝肉缩在壳里，咬下去汁水先冲出来。旁边摊子的海鲜粥滚着白泡，舀了一碗，米粒已经熬得看不见了，只剩稠稠的、带着虾干和姜丝的暖意。十块钱出头，吃到胃里踏踏实实的。</p>
+        <div class="story-day">7月16日 晴 · 返程</div>
+        <p>上午没有安排景点，又去了老虎石，坐在沙滩上看了一会儿海。早上的海比傍晚安静，浪也小，几个老人在浅水里弯腰摸什么，大概是蛤蜊。我把手插在外套口袋里，海风从领口钻进来，凉但不冷。</p>
+        <p>收拾行李的时候发现包里多了几样东西：鸽子窝门口捡的一小片贝壳，老龙头城墙上蹭下来的一粒碎砖屑，还有秦皇小巷买的一包桲椤叶饼，叶子已经干得发脆，但凑近闻，还有一点清苦的植物香。</p>
+        <p>高铁开动的时候，海很快就从窗外消失了。秦皇岛这座城有意思的地方在于，它不逼你感动。长城在那里站了六百年，海每天涨落两次，日出每天换一种红法，夜市每天在同一时间亮灯。你来了，看了，吃了，走了，它还是那样。但你会记得某个清晨在鹰角亭前面被风吹得缩脖子的那一瞬间，记得老龙头的浪打在砖上的闷响，记得孤独图书馆窗外的海是灰蓝色的。然后你会想，下次来的时候，也许什么都不安排，就在海边坐一整天。</p>
+        <p>那样大概也不错。</p>
+      </div>
+    </div>
+    <div class="curtain" id="qhdCurtain">
+      <div class="curtain-half curtain-left"></div>
+      <div class="curtain-half curtain-right"></div>
+      <div class="curtain-stars"></div>
+      <div class="curtain-hint">轻拉缎带，展开这篇日记</div>
+      <button class="curtain-cord" id="qhdCord" type="button" aria-label="拉开帷幕">
+        <span class="ribbon"></span>
+        <span class="knob">✦</span>
+        <span class="cord-label">拉开幕布</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：手记详情 · 武汉（帷幕） ===== -->
+<section class="view" id="view-story-wh">
+  <div class="curtain-stage" id="whStage">
+    <div class="article-wrap">
+      <a class="back-link" href="#/stories">← 返回手记</a>
+      <div class="story-meta">2026 · 武汉</div>
+      <h2>武汉旅行日记：在火炉里，等一阵穿堂风</h2>
+      <div class="article-body">
+        <div class="story-day">7月20日 晴 · 郑州—武汉</div>
+        <p>高铁从郑州东出来，窗外的平原在暑气里微微发颤，远处的杨树一排排往后倒，像被热浪推着走。两个半小时，不长，短到还没来得及在车上睡一觉，广播就说武汉到了。下车的一瞬间，站台的热风兜头罩下来，不是秦皇岛那种带着咸味的凉，是一种干燥的、密实的、贴在皮肤上的烫。手机显示三十七度。出租车司机说，你们来得正好，前两天台风刚走，这算“凉快”的。</p>
+        <p>住的地方订在循礼门附近，离地铁近，去哪儿都方便。放下包没急着出门，等到五点多，太阳的力道松了一些，才慢慢晃到汉口江滩。江面比想象中宽，水是浑黄的，流得很稳。有人放风筝，有人遛狗，有人什么也不做，就坐在台阶上，让江风把汗吹干。江风确实大，从水面推过来，湿漉漉的，把一天的燥热从领口往外掏。我顺着江滩走了一段，看对岸的武昌在暮色里慢慢亮起来，楼群的轮廓被灯光描出一道毛边。天黑之前坐了一趟轮渡，一块五，从武汉关到中华路，甲板上站满了人，没人说话，都朝着江面看。船开起来的时候风更大了，把头发吹得乱七八糟，但没人去理。</p>
+        <div class="story-day">7月21日 晴 · 粮道街—东湖—凌波门</div>
+        <p>五点半的闹钟。在武汉，过早这件事不能拖，拖到八点，太阳升起来，胃口就被热没了。粮道街离住的地方不远，地铁几站路。出站的时候街上已经活了，梧桐树把清晨的光筛成碎片，洒在青砖人行道上，早点摊的锅灶冒着白气，芝麻酱的香、油锅的香、胡椒的辛混在一起，不是那种精致的香，是直接往鼻子里撞的香。</p>
+        <p>赵师傅门口排了十几个人，不算多。油饼包烧卖是现做的，油饼刚从锅里捞出来，金黄，鼓着泡，师傅拿刀从侧面剖开，塞进三颗重油烧卖，糯米、香菇丁、肉丁，胡椒味很重，一口咬下去，外层脆得掉渣，里面糯得黏牙，油和碳水在嘴里同时炸开。配了一碗冰绿豆汤，凉的，甜的，刚好把那股油润压下去。旁边桌一个本地大叔端着纸碗热干面，芝麻酱拌得均匀，面条挂在筷子上，他吃得很快，吃完把碗往垃圾桶里一丢，跨上电动车就走了，整个过程不超过五分钟。</p>
+        <p>吃完往东湖去。早上七点多的东湖绿道，湖风从水面上吹过来，竟然有一丝凉意。选了听涛到梨园那一小段，租了辆共享单车，慢慢骑。湖面很大，大得不像在城里，水是灰绿色的，远处有雾气贴着水面浮着，还没散尽。骑到凌波门的时候停下来。栈桥伸进东湖里，窄窄的一条水泥路，两边都是水，走上去像踩在湖面上。有人在栈桥尽头跳水，扑通一声，水花溅得很高，然后脑袋从远处冒出来，抹一把脸，又爬上去。栈桥面确实滑，走的时候得看着脚下。</p>
+        <p>九点半往回撤。武汉的太阳一旦认真起来，是不讲道理的。正午之前躲回住处，拉上窗帘，开空调，睡了一觉。在火炉城市旅行，学会“中间歇”比什么都重要。</p>
+        <div class="story-day">7月22日 多云 · 湖北省博物馆—黄鹤楼外围—长江大桥</div>
+        <p>今天的主题是“哪里凉快去哪里”。湖北省博物馆免费，空调开得很足，提前在公众号约了上午的时段。进去之后直奔曾侯乙展厅。编钟比照片里大得多，一整面墙似的架在那里，青铜的颜色沉沉的，凑近看，每一枚钟上都有细密的铭文。旁边有讲解员在说，这套编钟出土的时候还能演奏，声音跨越了两千多年。越王勾践剑在另一个展厅，剑身很短，放在玻璃柜里，灯光打上去，菱形的暗纹像水波一样浮在金属表面，剑刃那里有一线极细的寒光。</p>
+        <p>从博物馆出来，日头正烈，又躲进湖北美术馆转了一圈，冷气很足，人很少，白墙和安静的展厅让脑子慢慢凉下来。等到五点多，才往黄鹤楼方向去。没有买票登楼，七月的下午登楼是跟自己过不去。去了司门口附近，站在红墙外面远远地看。黄鹤楼的飞檐在傍晚的光里是暖金色的，一层一层往上收，顶上的琉璃瓦亮得像刚擦过。旁边一个举着手机拍照的男生说，不上去也行，这个角度比楼上还好看。</p>
+        <p>天黑之后走长江大桥。桥面比想象中长，走了快二十分钟才到中间。江水在脚下是黑色的，两岸的灯一盏一盏亮起来，把水面染成一条一条的光带。桥上有风，风是热的，但至少是动的。一个老人骑着二八大杠从身边过去，车铃铛响了一声，消失在桥那头。</p>
+        <div class="story-day">7月23日 晴转阵雨 · 古德寺—黎黄陂路—万松园</div>
+        <p>早上去了古德寺。门票十三块，送三支香。寺里的建筑和别处不太一样，圆通宝殿的尖顶带着东南亚的味道，外墙的雕花繁复得有点不像佛寺。去的时候圆通宝殿正在围挡修缮，只能从外面看个大概。但院子里很安静，几棵老树把日头挡了大半，香火的味道淡淡的。坐在廊下歇了一会儿，一只猫从脚边走过去，尾巴扫过地面，没理我。</p>
+        <p>中午在黎黄陂路找了一家咖啡馆躲雨。武汉的夏天，阵雨说来就来，刚才还白花花的太阳，转眼就泼下一阵急雨，把人赶进最近的屋檐底下。咖啡馆在一栋老洋房的底层，窗户朝街，雨水顺着玻璃往下淌，把对面的红砖墙和梧桐树洇成一片模糊的颜色。要了一杯冰美式，坐了一个多小时，看窗外的人撑着伞跑过去，伞的颜色在雨里格外亮。</p>
+        <p>晚上去万松园。到的时候七点出头，街两边的虾店已经把桌子摆到人行道上了，暖黄的灯串从梧桐枝上垂下来，人声和锅气混在一起，整条街像一口正在沸腾的锅。要了一份油焖大虾，虾壳红亮，酱汁浓稠，剥开之后虾肉紧实，辣味是慢慢渗上来的，不冲，但停不下来。配了一碗凉面，芝麻酱拌的，凉丝丝的，刚好把嘴里的辣压一压。旁边桌几个年轻人碰杯，啤酒沫溢出来，有人笑着骂了一句，又坐下了。武汉的夜晚在这些声音里变得很长，长得让人不想回去。</p>
+        <div class="story-day">7月24日 阵雨转晴 · 蔡甸—后官湖—返程</div>
+        <p>最后一天往西走。从市区开车四十多分钟到蔡甸，路两边的楼渐渐矮下去，树渐渐密起来，空气里的热也松了松。后官湖的绿道全程有树荫，租了辆单车慢慢踩，湖面开阔，白鹭从水面上掠过去，翅膀尖带起一点水痕。骑到一半下了一阵雨，躲在观景台的檐下等，雨打在荷叶上，噼噼啪啪的，五分钟就停了，叶面上滚着水珠，太阳重新出来之后，亮得晃眼。</p>
+        <p>下午回市区，收拾东西去车站。包里多了一包没吃完的周黑鸭，一根在粮道街顺手买的油条，已经软了。高铁开动的时候，窗外的武汉慢慢变小，楼群退成一片灰白色的轮廓，江面在远处闪了一下就看不见了。</p>
+        <p>这座城的热是出了名的，来之前也犹豫过。但几天下来，记住的反而不是热。记住的是粮道街六点半的梧桐树荫，是凌波门栈桥上跳水的人砸出的水花，是博物馆里那柄剑上细密的菱形暗纹，是万松园夜里的虾壳堆成小山，是轮渡甲板上被风吹得睁不开眼的那几分钟。热是真的热，但武汉人好像早就不跟热较劲了。他们五点过早，正午歇着，天黑了出来吃虾，把夏天切成清晨和夜晚两段来过。你跟着他们的节奏走，热就只是背景，不是主角。</p>
+      </div>
+    </div>
+    <div class="curtain" id="whCurtain">
+      <div class="curtain-half curtain-left"></div>
+      <div class="curtain-half curtain-right"></div>
+      <div class="curtain-stars"></div>
+      <div class="curtain-hint">轻拉缎带，展开这篇日记</div>
+      <button class="curtain-cord" id="whCord" type="button" aria-label="拉开帷幕">
+        <span class="ribbon"></span>
+        <span class="knob">✦</span>
+        <span class="cord-label">拉开幕布</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：手记详情 · 香格里拉与虎跳峡（帷幕） ===== -->
+<section class="view" id="view-story-yn">
+  <div class="curtain-stage" id="ynStage">
+    <div class="article-wrap">
+      <a class="back-link" href="#/stories">← 返回手记</a>
+      <div class="story-meta">2026 · 香格里拉 · 虎跳峡</div>
+      <h2>香格里拉与虎跳峡旅行日记：在雨季的高原，等云开</h2>
+      <div class="article-body">
+        <div class="story-day">8月8日 阵雨 · 郑州—丽江—香格里拉</div>
+        <p>飞机从郑州起飞的时候是早上七点，窗外灰蒙蒙的，中原的暑气还没完全醒。三个小时后落在丽江三义机场，舱门一开，空气是凉的，带着一点湿漉漉的草木味，跟郑州完全两个世界。从机场坐大巴到丽江客运站，再换去香格里拉的车。车窗外的风景一路往上爬，先是丽江坝子的玉米地和白族村庄，然后山渐渐高起来，路边的树从阔叶变成针叶，雾气开始贴着山腰走。司机说，前面要过金沙江，过了江就进迪庆了。</p>
+        <p>大巴在盘山路上晃了快四个小时。中途停在一个观景台休息，我下车走了两步，头有点轻，像没睡好那种感觉。海拔牌上写着三千二。一个卖烤牦牛肉串的大姐看我站着不动，说“慢慢走，不着急，刚上来都这样”。我买了两串，肉烤得干香，辣椒面撒得重，嚼着嚼着反倒清醒了。</p>
+        <p>到香格里拉客运站的时候快五点了，天还亮着，但云压得很低，雨丝细细地飘。订的客栈在独克宗古城里，石板路被雨打湿了，泛着青黑色的光。客栈老板是个四川人，在这边待了七八年，帮我把箱子提上二楼，说“今晚别洗澡，别喝酒，早点睡，明天就没事了”。房间窗户对着古城的一片屋顶，藏式的平顶，上面插着经幡，雨里耷拉着，颜色还是鲜的。晚上在客栈楼下吃了一碗牦牛酸奶，上面撒了白糖，酸得直皱眉，但吃完胃里暖烘烘的。八点多就躺下了，头隐隐地胀，像戴了一顶小一号的帽子。</p>
+        <div class="story-day">8月9日 多云转晴 · 独克宗—松赞林寺</div>
+        <p>睡了一夜，头疼退了。早上七点多出门，古城还没完全醒，石板路上只有几个转经的老人，手里捻着佛珠，走得慢，嘴里低声念着。龟山公园的转经筒在晨光里是金红色的，巨大的一根柱子，要十几个人一起推才能转起来。我上去推了两圈，木头把手被磨得发亮，转起来的时候能听见轴承低沉的嗡嗡声。站在公园高处往下看，独克宗古城的屋顶一层一层铺开，远处是山，山尖上挂着还没散尽的云。</p>
+        <p>上午去了松赞林寺。从古城打车过去十几分钟，门票加观光车九十块。寺依山而建，远远看过去像一座小布达拉宫，白墙和深红色的檐口在灰绿色的山体前面很扎眼。爬台阶的时候喘得厉害，走几步就得停一下，一个穿藏袍的老阿妈从旁边超过去，手里拎着酥油壶，步子稳得很。扎仓大殿里光线很暗，酥油灯的火苗一排排晃着，空气里是浓重的酥油味和柏枝香。一个年轻喇嘛在给游客讲解，声音低低的，说殿里的柱子有多少根，壁画是哪一年画的。我没全记住，只记得他最后说，你们从低处来，在这里慢一点，就是对身体最好的照顾。</p>
+        <p>下午回古城，在一家藏餐馆吃了牦牛肉火锅。锅底是清汤的，里面放了虫草花和枸杞，牛肉切得厚，煮久了也不柴，蘸一点辣椒碟，越嚼越香。配了一壶酥油茶，咸的，第一口喝不惯，第二口就顺了。老板过来添茶，问从哪儿来，我说河南，他说“那你们那儿热吧”，我说三十七八度，他笑着摇头，说这儿晚上还得盖棉被。</p>
+        <p>傍晚天晴了，云裂开一道缝，阳光斜着打下来，把古城的石板路照得发亮。我在一家手工艺店门口站了一会儿，看一个藏族姑娘用錾子敲银片，叮叮当当的，声音很脆。</p>
+        <div class="story-day">8月10日 阵雨 · 普达措—纳帕海</div>
+        <p>早上出发去普达措，车程四十多分钟。八月的普达措是雨季的样子，属都湖的水面灰蒙蒙的，雨丝落上去，一圈一圈的细纹。沿着湖边的木栈道走，两边是冷杉和云杉，树干上挂着松萝，绿得发灰，空气里是湿木头和腐殖土的味道。走了大概两公里，雨停了，雾从湖面上慢慢抬起来，露出对岸的山，山腰上还有一条白色的云带没散。栈道边上有松鼠，不怕人，蹲在栏杆上啃松果，尾巴蓬松地翘着。</p>
+        <p>中午在景区里吃了自带的青稞饼和牦牛肉干。青稞饼是早上在古城买的，凉了有点硬，但嚼着有粮食的甜。下午去纳帕海，依拉草原在八月是绿的，草长得高，里面夹着黄色和紫色的小花。骑马走了一段，马是当地牧民牵着的，走得不快，马蹄踩在湿草地上发出噗噗的声音。远处有牦牛群散着，黑点点一样慢慢挪。牵马的大哥说，七月的时候这里全是水，现在退了一些，草原才露出来。他指了指远处一片浅水，说那是黑颈鹤冬天来的时候待的地方，“你们来得不是时候，冬天才好看”。我说现在也挺好，他笑了笑，说“也是，草绿”。</p>
+        <p>晚上回古城，头已经不疼了，在客栈院子里坐了一会儿，听老板跟几个客人聊天。一个广东来的姑娘说她昨天去了巴拉格宗，路上下大雨，车在山路上打滑，吓死了。老板说雨季就是这样，出门看天，天不好就别往远处跑。我抬头看了看天，云层很厚，看不见星星。</p>
+        <div class="story-day">8月11日 多云 · 香格里拉—虎跳峡</div>
+        <p>早上八点从香格里拉出发去虎跳峡。大巴沿着214国道往南走，海拔一路往下掉，耳朵里偶尔响一下。路边的山越来越陡，金沙江在谷底时隐时现，水是浑黄的，翻着白浪。到桥头镇的时候快十一点，拼了一辆面包车去上虎跳。司机是本地人，姓和，纳西族，一路上话不多，只在过一个弯的时候说了一句“前面就是上虎跳了，你们听”。</p>
+        <p>确实听见了。还没看到江，先听见水声，闷闷的，像有什么重东西一直在往下砸。上虎跳的观景台修在江边，台阶下去几十级，越往下水声越大，最后几乎要喊着说话。江面在这里被两块巨石挤窄，水从中间冲过去，砸在石头上溅起几米高的白沫，轰隆隆的响声从脚底震上来，胸口跟着发麻。站了五分钟，衣服上就落了一层细水雾。</p>
+        <p>中午在和师傅推荐的一家小馆子吃了碗米线，然后继续往中虎跳走。路更窄了，一边是山壁，一边是悬崖，面包车贴着山走，会车的时候得慢下来。住的中峡客栈就在公路边上，院子朝江，房间窗户推开就是峡谷。下午三点多，从张老师家的小路下到中虎跳江边。路是土路加石阶，陡，有些地方得拉着铁链。下到一半就听见水声越来越近，最后一段是几乎垂直的铁梯，踩上去哐当哐当响。江边那块石头叫“发呆石”，坐在上面，水就在脚底下几米的地方轰隆隆地滚过去，浪头打起来又碎掉，碎掉又打起来。一个男生举着手机拍视频，拍了半分钟就放下了，说“拍不出来，算了”。确实拍不出来，那种声音和震动，镜头装不下。</p>
+        <p>上来的时候喘得厉害，在张老师家的院子里坐了半天，喝了一瓶冰可乐。老板娘在切菜，说你们算运气好，昨天雨大，路滑，都不让下。晚上在中峡客栈的餐厅吃了土鸡火锅，汤是清亮的，鸡是现杀的，煮久了肉也不散。窗外全黑了，只剩水声，比白天更清楚，像峡谷自己在呼吸。</p>
+        <div class="story-day">8月12日 晴 · 中虎跳—高路—丽江</div>
+        <p>早上是被水声叫醒的。推开窗，峡谷里灌满了阳光，江面在底下发白，浪头一个接一个。今天走高路。从客栈出来沿着公路往上走一段，拐进山腰的小路，路不宽，一边是坡，一边是崖，但走起来不算险，只是有些地方草长得高，得拨开才看得见脚底下。高路徒步的人不多，走了半个多小时才碰到一队从桥头过来的，一个向导带着五六个老外，互相说了句“morning”就过去了。</p>
+        <p>高路最出名的是那段悬崖上凿出来的栈道，其实不算栈道，就是在岩壁上开出来的一条窄路，头顶是伸出来的石头，脚下是百米深的峡谷。有一处挂着经幡，风把布条吹得啪啪响。我站在那儿往下看，金沙江变成了一条黄线，中虎跳的浪声从底下传上来，已经听不真切了，像远处有人在敲鼓。继续往前走了一个多小时，到中途客栈的时候快中午了。客栈的露台正对着玉龙雪山的背面，八月的雪线很高，山顶的雪剩得不多，但云散开的时候还是能看见白顶子。要了一杯咖啡，坐在露台上，脚边有一只客栈养的猫，翻着肚皮晒太阳。</p>
+        <p>下午从高路下到公路，拼车回丽江。车在盘山路上绕，虎跳峡的峡谷慢慢收窄，最后看不见了。到丽江的时候天还没黑，古城外围全是拉客的客栈老板和卖鲜花饼的铺子，热闹得有点不真实。在丽江住了一晚，晚上去忠义市场吃了碗鸡豆凉粉，然后早早回了客栈。</p>
+        <div class="story-day">8月13日 晴 · 丽江—郑州</div>
+        <p>早上从丽江飞郑州。飞机爬升的时候，窗外的玉龙雪山露了一下，白顶子在晨光里很亮，然后就被云盖住了。三个小时后落地郑州，舱门一开，热浪扑上来，像有人把吹风机对着脸开。手机显示三十六度。</p>
+        <p>包里还剩半块青稞饼，一根在虎跳峡客栈买的牦牛肉干，还有在独克宗古城捡的一小片经幡碎布，红色的，边角磨毛了。翻手机照片的时候发现，拍得最多的不是景点，是云。香格里拉的云压得低，虎跳峡的云挂在山腰上，普达措的云从湖面往上长。八月的滇西北是雨季，出发前担心天不好，但真到了那儿，雨来了就躲，雨停了就走，云开了就看一眼山。高原上的天气不跟你商量，但也不跟你计较。你慢下来，它就让你看见该看见的东西。</p>
+      </div>
+    </div>
+    <div class="curtain" id="ynCurtain">
+      <div class="curtain-half curtain-left"></div>
+      <div class="curtain-half curtain-right"></div>
+      <div class="curtain-stars"></div>
+      <div class="curtain-hint">轻拉缎带，展开这篇日记</div>
+      <button class="curtain-cord" id="ynCord" type="button" aria-label="拉开帷幕">
+        <span class="ribbon"></span>
+        <span class="knob">✦</span>
+        <span class="cord-label">拉开幕布</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：关于 ===== -->
+<section class="view" id="view-about">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">关于我</h2>
+      <p class="section-sub reveal">一个用相机记录生活的普通旅行者</p>
+      <div class="about-wrap">
+        <div class="avatar reveal"><img src="assets/avatar.webp" alt="我的卡通形象"></div>
+        <div class="about-text reveal">
+          <h2>你好，我是「旅途碎片」的记录者</h2>
+          <p>我选择手机最重要的条件就是拍照好看(｡♡‿♡｡)。上大学前，爸妈带我跑过很多地方——洱海边骑单车，风把头发吹成乱糟糟的诗；凌晨四点的泰山，冻得发抖却拍到了云海吞日。那时候不懂什么构图，只会傻傻地按快门。</p>
+          <p>后来才明白，我拍的从来不是风景。是鼓浪屿转角那只打哈欠的猫，是敦煌夜市老爷爷多送的一把羊肉串，是火车上邻座小孩分我的半块化掉的巧克力。这些碎片拼不成宏大地图，却像玻璃罐里攒的糖纸，每一张都亮晶晶的。</p>
+          <p>你好呀，我是那个边跑边拍、舍不得删任何一张照片的大学生。旅途很长，但我记住的，全是这些闪闪发光的零零碎碎。</p>
+          <div class="gear-list">
+            <a class="gear-item" href="#/who"><h4>我是谁</h4><span>华中科技大学计算机专业在读，一个习惯把心事写进日记、用镜头留住瞬间的普通人。点击查看身份 →</span></a>
+            <a class="gear-item" href="#/origin"><h4>来自哪里</h4><span>河南周口人，现在在武汉读书，沿着长江看过不少江景与烟火。点击看看我的家乡 →</span></a>
+            <a class="gear-item" href="#/hobby"><h4>兴趣爱好</h4><span>旅行与摄影，读文史哲与传统艺术，听歌，也爱随手记下路上的感受。点击看看我的热爱 →</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：联系 ===== -->
+<section class="view" id="view-contact">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">联系我</h2>
+      <p class="section-sub reveal">合作约拍、照片交流，或只是想聊聊路上的故事</p>
+      <div class="contact-wrap">
+        <div class="contact-info reveal">
+          <h2>保持联络</h2>
+          <p>无论是旅途分享，还是交流心得，都可以通过下面的方式找到我，我会尽快回复</p>
+          <ul>
+            <li><strong>邮箱</strong>1745009017@qq.com</li>
+            <li><strong>所在地</strong>中国 · 武汉</li>
+            <li><strong>更新频率</strong>不定期发布新旅程与新作品</li>
+          </ul>
+        </div>
+        <form class="reveal" id="contactForm">
+          <div class="form-row">
+            <div>
+              <label for="name">姓名</label>
+              <input type="text" id="name" name="name" placeholder="怎么称呼你">
+            </div>
+            <div>
+              <label for="email">邮箱</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com">
+            </div>
+          </div>
+          <div>
+            <label for="message">留言</label>
+            <textarea id="message" name="message" placeholder="想聊点什么……"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">发送留言</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：以后想去哪 ===== -->
+<section class="view" id="view-wish">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">以后想去哪</h2>
+      <p class="section-sub reveal">那些还没抵达、却已经在心里走了很多遍的远方</p>
+      <div class="wish-grid">
+        <div class="wish-item reveal">
+          <h4>冰岛 · 极光与黑沙滩</h4>
+          <p>想在冬夜等一场绿色的光，看浪把黑色的沙推上岸，风很冷，但抬头时整片天空都在流动。</p>
+        </div>
+        <div class="wish-item reveal">
+          <h4>新疆 · 喀纳斯</h4>
+          <p>秋天的白桦林染成金黄，湖水安静得像一面镜子，想沿着栈道一直走到森林最深处。</p>
+        </div>
+        <div class="wish-item reveal">
+          <h4>日本 · 京都</h4>
+          <p>樱花或红叶的季节，住进一间老町屋，廊下听雨，看石板路上有人慢慢走过。</p>
+        </div>
+        <div class="wish-item reveal">
+          <h4>西藏 · 纳木错</h4>
+          <p>在高原的湖边看一次完整的星空，让风把心里那些说不出口的事，轻轻吹散。</p>
+        </div>
+        <div class="wish-item reveal">
+          <h4>青海 · 茶卡盐湖</h4>
+          <p>站在镜面一样的湖上，分不清脚下是水还是天，只想安静地等一场日落。</p>
+        </div>
+        <div class="wish-item reveal">
+          <h4>北欧 · 峡湾</h4>
+          <p>坐一程很慢的船，看两岸陡峭的山壁与垂下的瀑布，时间在那里好像会变慢。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：心中的乌托邦 ===== -->
+<section class="view" id="view-utopia">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/home">← 返回首页</a>
+      <h2 class="section-title reveal">心中的乌托邦</h2>
+      <p class="section-sub reveal">不是地图上的某个地方，而是心里最安宁的那个角落</p>
+      <div class="utopia-quote reveal">
+        <p>我想象中的乌托邦，不必繁华，也不必被很多人知道。那里有一片安静的水，清晨会起薄雾，风穿过树林的时候带着草木的清香。</p>
+        <p>日子过得很慢，没有人催我赶路。可以坐在窗边发很久的呆，看云从山这头飘到那头；夜里有星星，空气凉丝丝的，心里是踏实的、不慌的。</p>
+        <p>它也许永远到不了，但只要知道它在那里，眼前这段赶路的日子，就多了一点可以盼头。</p>
+      </div>
+      <div class="utopia-grid">
+        <div class="utopia-card reveal ut-1">
+          <div class="ce-mask"></div>
+          <div class="ce-title">临湖的小屋</div>
+        </div>
+        <div class="utopia-card reveal ut-2">
+          <div class="ce-mask"></div>
+          <div class="ce-title">起雾的森林</div>
+        </div>
+        <div class="utopia-card reveal ut-3">
+          <div class="ce-mask"></div>
+          <div class="ce-title">安静的雪山</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：我是谁 ===== -->
+<section class="view" id="view-who">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/about">← 返回关于我</a>
+      <h2 class="section-title reveal">我是谁</h2>
+      <p class="section-sub reveal">关于记录这些碎片的人</p>
+      <div class="who-card reveal">
+        <h3>你好，很高兴认识你</h3>
+        <p>我是华中科技大学计算机科学与技术学院计算机类2603班孔梦圆。</p>
+        <p class="who-name">孔梦圆 · 计算机类2603班</p>
+        <div class="who-info">
+          <div class="row"><span class="label">我的小名</span><span class="value">球球，墩墩，孔梦图……</span></div>
+          <div class="row"><span class="label">生产日期</span><span class="value">2008.08.08</span></div>
+          <div class="row"><span class="label">MBTI</span><span class="value">ISFJ</span></div>
+          <div class="row"><span class="label">性格</span><span class="value">温柔，熟了之后有点放肆</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：来自哪里 ===== -->
+<section class="view" id="view-origin">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/about">← 返回关于我</a>
+      <h2 class="section-title reveal">来自哪里</h2>
+      <p class="section-sub reveal">豫东平原，沙颍河畔，我的家乡</p>
+      <div class="origin-intro reveal">
+        <p>我来自河南周口，地处豫东平原、沙颍河畔。家乡下辖的鹿邑是老子故里，淮阳有太昊伏羲陵，自古便是文脉绵长之地。</p>
+        <p>河南古称中原，是中华民族和中华文明的重要发祥地，素有「一部河南史，半部中国史」之说。早在新石器时代，这里就留下了裴李岗、仰韶、龙山文化的先民足迹；夏朝在境内建立，偃师二里头是夏都遗址；安阳殷墟出土的甲骨文，是汉字最早的成熟形态之一。</p>
+        <p>中国八大古都，河南独占其四——十三朝古都洛阳、八朝古都开封、殷商故都安阳、商代都城郑州。龙门石窟、嵩山少林寺、奔流不息的黄河，都刻着这片土地厚重的过往。</p>
+      </div>
+      <div class="origin-grid">
+        <figure class="origin-fig reveal">
+          <img src="assets/henan-1.jpg" alt="洛阳龙门石窟远景">
+          <figcaption><strong>龙门石窟 · 洛阳</strong>始凿于北魏，历经四百余年营造，是世界文化遗产，被誉为中国石刻艺术的高峰。</figcaption>
+        </figure>
+        <figure class="origin-fig reveal">
+          <img src="assets/henan-2.jpg" alt="嵩山少林寺山门">
+          <figcaption><strong>少林寺 · 嵩山</strong>禅宗祖庭，少林功夫的发源地，位于登封嵩山脚下，千年古刹香火绵延。</figcaption>
+        </figure>
+        <figure class="origin-fig reveal">
+          <img src="assets/henan-3.jpg" alt="黄河河南段落日">
+          <figcaption><strong>黄河 · 河南段</strong>母亲河穿境而过，冲积出肥沃的中原平原，也孕育了最早的华夏文明。</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== 视图：兴趣爱好 ===== -->
+<section class="view" id="view-hobby">
+  <div class="container">
+    <section>
+      <a class="back-link home" href="#/about">← 返回关于我</a>
+      <h2 class="section-title reveal">兴趣爱好</h2>
+      <p class="section-sub reveal">镜头、远方，与一路相伴的旋律</p>
+      <div class="wish-grid">
+        <div class="wish-item reveal">
+          <h4>摄影 · 留住那一刻</h4>
+          <p>我对摄影的热爱，是从随手按快门开始的。不懂复杂的构图理论，只是想把眼前那一刻留住——光落在湖面的样子，风卷起经幡的弧度，黄昏时大桥亮起的灯。</p>
+          <p>于我而言，摄影更像一种安静的记录：不追求大片，只为多年以后翻起照片时，还能想起那天的风、温度和心情。</p>
+        </div>
+        <div class="wish-item reveal">
+          <h4>旅行 · 走向远方</h4>
+          <p>我喜欢旅行，喜欢从熟悉的生活里走出去，看不一样的山、不一样的海、不一样的人间烟火。</p>
+          <p>路上的感受总是难以言说：是初到一座城的陌生与新鲜，是被风景击中时说不出话的安静，也是和家人并肩走过一段路的踏实。旅行让我知道，世界很大，而自己走过的每一步，都成了记忆里的碎片。</p>
+        </div>
+        <div class="wish-item reveal">
+          <h4>音乐 · 一路相伴</h4>
+          <p>我也热爱音乐，尤其喜欢一边旅行一边听歌。耳机里的旋律和窗外的风景叠在一起，风穿过原野，歌声穿过耳朵，像是大自然和音乐在我心里撞了个满怀。</p>
+          <p>有些歌是在海边听的，有些是在火车上听的；后来再听到那首歌，当时的风景、阳光和情绪，就会一起回来。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+
+<!-- ===== 点击特效层 ===== -->
+<div id="fxOverlay">
+  <div class="fx-stage" id="fxStage"></div>
+  <div class="fx-tip">点击任意处退出</div>
+</div>
+
+<footer>
+  © 2026 旅途碎片 · Travel Photography Portfolio
+</footer>
+
+<script>
+  // ===== hash 路由：5 个子页面 =====
+  const routes = ["home","gallery","stories","about","contact","wish","utopia","who","origin","hobby","story-qhd","story-wh","story-yn","cat-mountain","cat-sea","cat-city","cat-forest"];
+  const views = document.querySelectorAll(".view");
+  const navLinks = document.querySelectorAll(".nav-links a");
+
+  function renderRoute(){
+    let page = location.hash.replace(/^#\//,"") || "home";
+    if(!routes.includes(page)) page = "home";
+    views.forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + page).classList.add("active");
+    navLinks.forEach(a => a.classList.toggle("active", a.dataset.page === page));
+    document.querySelectorAll(".curtain").forEach(c => c.classList.remove("opened"));
+    window.scrollTo({top:0, behavior:"auto"});
+    observeReveals();
+  }
+  window.addEventListener("hashchange", renderRoute);
+
+  // ===== 帷幕：点击缎带拉开，露出文章 =====
+  document.querySelectorAll(".curtain-cord").forEach(cord => {
+    const curtain = cord.closest(".curtain");
+    if(!curtain) return;
+    cord.addEventListener("click", e => {
+      e.preventDefault();
+      curtain.classList.add("opened");
+      cord.blur();
+      window.scrollTo({top:0, behavior:"auto"});
+    });
+  });
+
+  // 移动端菜单
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinksBox = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => navLinksBox.classList.toggle("open"));
+  navLinks.forEach(a => a.addEventListener("click", () => navLinksBox.classList.remove("open")));
+
+  // ===== 滚动渐显 =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add("visible"); observer.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  function observeReveals(){
+    document.querySelectorAll(".reveal:not(.visible)").forEach(el => observer.observe(el));
+  }
+
+  // ===== 画廊总览：S 型随机排列；分类子页复用同批卡片 =====
+  const galleryGrid = document.getElementById("galleryGrid");
+  const galleryItems = [...galleryGrid.querySelectorAll(".ph-wrap")];
+
+  // 总览随机打乱排列
+  for(let i=galleryItems.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [galleryItems[i],galleryItems[j]]=[galleryItems[j],galleryItems[i]];
+    galleryGrid.appendChild(galleryItems[i]);
+  }
+
+  // 把对应分类的卡片克隆到各分类子网页
+  const catContainers = {
+    mountain: document.getElementById("cat-mountain"),
+    sea: document.getElementById("cat-sea"),
+    city: document.getElementById("cat-city"),
+    forest: document.getElementById("cat-forest")
+  };
+  galleryItems.forEach(wrap=>{
+    const box=catContainers[wrap.dataset.cat];
+    if(box) box.appendChild(wrap.cloneNode(true));
+  });
+
+  // ===== 点击图片特效 =====
+  const fxOverlay = document.getElementById("fxOverlay");
+  const fxStage = document.getElementById("fxStage");
+  let fxTimer = null;
+
+  const GULL_SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 18'><path d='M2 12 Q11 2 22 12 Q33 2 42 12' stroke='#ffffff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>";
+
+  const FX_BG_CLASS = {
+    seagull:"fx-bg-seagull",
+    mist:"fx-bg-mist",
+    snowmountain:"fx-bg-snow",
+    prayerflag:"fx-bg-flag"
+  };
+  const FX_BG_CLASSES = ["fx-bg-seagull","fx-bg-mist","fx-bg-snow","fx-bg-flag"];
+  let fxDelayTimer = null;
+
+  const fxBuilders = {
+    seagull(){
+      const tops = [20,34,48,28,42];
+      const sizes = [44,32,38,30,36];
+      tops.forEach((t,i)=>{
+        const g=document.createElement("div");
+        g.className="gull";
+        g.style.top=t+"%";
+        g.style.width=sizes[i]+"px";
+        g.style.height=(sizes[i]*0.44)+"px";
+        g.style.animationDelay=(i*0.35)+"s";
+        g.innerHTML=GULL_SVG;
+        fxStage.appendChild(g);
+      });
+    },
+    mist(){
+      const specs=[
+        {left:"12%",w:360,h:220,d:0},
+        {left:"38%",w:400,h:250,d:.5},
+        {left:"64%",w:320,h:210,d:.9}
+      ];
+      specs.forEach(s=>{
+        const m=document.createElement("div");
+        m.className="mist";
+        m.style.left=s.left;
+        m.style.width=s.w+"px";
+        m.style.height=s.h+"px";
+        m.style.animationDelay=s.d+"s";
+        fxStage.appendChild(m);
+      });
+    },
+    snowmountain(){
+      // 背景实拍雪山图已由 FX_BG 铺底，无需额外叠加元素
+    },
+    prayerflag(){
+      fxOverlay.classList.add("fx-wind");
+    }
+  };
+
+  function openFx(type){
+    clearTimeout(fxTimer);
+    clearTimeout(fxDelayTimer);
+    fxStage.innerHTML="";
+    fxOverlay.classList.remove("fx-wind", ...FX_BG_CLASSES);
+    if(FX_BG_CLASS[type]) fxOverlay.classList.add(FX_BG_CLASS[type]);
+    fxOverlay.classList.remove("show");
+    // 点击后延迟 1 秒再显示特效
+    fxDelayTimer=setTimeout(()=>{
+      if(fxBuilders[type]) fxBuilders[type]();
+      fxOverlay.classList.add("show");
+      fxTimer=setTimeout(closeFx, 4600);
+    },1000);
+  }
+  function closeFx(){
+    fxOverlay.classList.remove("show","fx-wind", ...FX_BG_CLASSES);
+    clearTimeout(fxTimer);
+    clearTimeout(fxDelayTimer);
+    setTimeout(()=>{fxStage.innerHTML="";},300);
+  }
+  fxOverlay.addEventListener("click", closeFx);
+  document.querySelectorAll(".feature-grid .ph[data-fx]").forEach(card=>{
+    card.addEventListener("click", ()=>openFx(card.dataset.fx));
+  });
+
+  // ===== 首页点击 · 小飞机特效 =====
+  const PLANE_SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 12 L22 3 L14 21 L11 14 Z' fill='#3d7ea6' stroke='#2a5d8c' stroke-width='1' stroke-linejoin='round'/></svg>";
+  function spawnPlane(x,y){
+    const wrap=document.createElement("div");
+    const left=Math.random()<.5;
+    wrap.className="plane-burst"+(left?" to-left":"");
+    wrap.style.left=x+"px";
+    wrap.style.top=y+"px";
+    wrap.style.setProperty("--dx",(left?-120:120)+"px");
+    wrap.style.setProperty("--dy",(-150-Math.random()*40)+"px");
+    wrap.innerHTML="<div class='plane-trail'></div><div class='plane'>"+PLANE_SVG+"</div>";
+    document.body.appendChild(wrap);
+    setTimeout(()=>wrap.remove(),1300);
+  }
+  document.addEventListener("click", e=>{
+    const home=document.getElementById("view-home");
+    if(!home || !home.classList.contains("active")) return;
+    if(e.target.closest("a,button,input,textarea,form,.feature-grid .ph[data-fx]")) return;
+    spawnPlane(e.clientX,e.clientY);
+  });
+
+  // ===== 画廊点击 · 小星星特效 =====
+  const STAR_SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l2.4 6.9 7.1.3-5.6 4.5 1.9 7-5.8-4.3-5.8 4.3 1.9-7L2.5 9.2l7.1-.3z' fill='{c}'/></svg>";
+  function spawnStars(x,y){
+    const wrap=document.createElement("div");
+    wrap.className="star-burst";
+    wrap.style.left=x+"px";
+    wrap.style.top=y+"px";
+    const n=7;
+    for(let i=0;i<n;i++){
+      const s=document.createElement("div");
+      const size=10+Math.random()*12;
+      const ang=Math.random()*Math.PI*2;
+      const dist=30+Math.random()*55;
+      const sx=Math.cos(ang)*dist;
+      const sy=Math.sin(ang)*dist - 20;
+      const sr=(Math.random()<.5?-1:1)*(30+Math.random()*60);
+      const c=Math.random()<.5?"#ffd97a":"#ffffff";
+      s.className="star";
+      s.style.width=size+"px";
+      s.style.height=size+"px";
+      s.style.setProperty("--sx",sx+"px");
+      s.style.setProperty("--sy",sy+"px");
+      s.style.setProperty("--sr",sr+"deg");
+      s.innerHTML=STAR_SVG.replace("{c}",c);
+      wrap.appendChild(s);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(()=>wrap.remove(),950);
+  }
+  document.addEventListener("click", e=>{
+    const gal=document.getElementById("view-gallery");
+    if(!gal || !gal.classList.contains("active")) return;
+    if(e.target.closest("a,button,input,textarea,form")) return;
+    spawnStars(e.clientX,e.clientY);
+  });
+
+  // ===== 留言表单（前端占位，不提交后端） =====
+  document.getElementById("contactForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert("留言已记录（演示页面，未连接后端）。感谢你的来信！");
+    e.target.reset();
+  });
+
+  renderRoute();
+</script>
+</body>
+</html>
